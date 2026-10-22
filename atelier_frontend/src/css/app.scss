@@ -1,0 +1,56 @@
+@font-face {
+  font-family: fleurfont;
+  src: url(./fonts/FleurDeLeah-Regular.ttf);
+}
+
+/////////////////////////// POLICE ////////////////////////////
+
+// declare a class which applies it
+.font-fleur {
+  font-family: 'fleurfont';
+}
+
+@font-face {
+  font-family: italianafont;
+  src: url(./fonts/Italiana/Italiana-Regular.ttf);
+}
+
+// declare a class which applies it
+.font-italiana {
+  font-family: 'italianafont';
+}
+
+@font-face {
+  font-family: catanafont;
+  src: url(./fonts/Cantata_One/CantataOne-Regular.ttf);
+}
+
+// declare a class which applies it
+.font-catana {
+  font-family: 'catanafont';
+}
+
+//////////////////////////// BACKGROUND COLORS /////////////////////////
+
+.bg-primary-1 {
+  background-color: $primary_1 !important;
+}
+
+.bg-secondary-1 {
+  background-color: $secondary_1 !important;
+}
+
+//////////////////////////// TEXT COLORS /////////////////////////
+
+.text-primary-1 {
+  color: $primary_1 !important;
+}
+
+.text-secondary-1 {
+  color: $secondary_1 !important;
+}
+
+.no-link {
+  text-decoration: none;
+  color: inherit;
+}
