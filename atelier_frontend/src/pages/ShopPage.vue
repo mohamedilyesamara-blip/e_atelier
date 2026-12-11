@@ -13,7 +13,7 @@
           color="white"
           text-color="primary"
           icon="tune"
-          label="Filtrer et rechercher"
+          :label="$t('shop.filterAndSearch')"
           @click="filtersOpen = true"
         >
           <q-badge v-if="activeFilterCount" class="q-ml-sm" color="primary" rounded :label="activeFilterCount" />
@@ -26,11 +26,11 @@
         <aside
           class="filters"
           :class="{ 'filters--sheet': $q.screen.lt.md, 'filters--open': filtersOpen }"
-          aria-label="Filtres"
+          :aria-label="$t('shop.filters')"
         >
           <div class="filters__header">
             <div class="row items-center q-gutter-x-sm">
-              <span class="text-h6">Filtres</span>
+              <span class="text-h6">{{ $t('shop.filters') }}</span>
               <q-badge v-if="activeFilterCount" color="primary" rounded :label="activeFilterCount" />
             </div>
             <q-space />
@@ -41,7 +41,7 @@
               no-caps
               size="sm"
               color="primary"
-              label="Tout effacer"
+              :label="$t('shop.clearAll')"
               @click="resetFilters"
             />
             <q-btn
@@ -50,7 +50,7 @@
               round
               dense
               icon="close"
-              aria-label="Fermer les filtres"
+              :aria-label="$t('shop.closeFilters')"
               @click="filtersOpen = false"
             />
           </div>
@@ -60,7 +60,7 @@
             <q-input
               v-model="search"
               class="filters__search"
-              placeholder="Rechercher un article…"
+              :placeholder="$t('nav.searchPlaceholder')"
               dense
               borderless
               clearable
@@ -73,19 +73,23 @@
             <q-expansion-item
               class="filter-section"
               header-class="filter-section__header"
-              label="Disponibilité"
+              :label="$t('shop.availability')"
               default-opened
             >
-              <q-item tag="label" dense class="filter-option">
+              <!-- Par défaut seuls les articles en stock sont affichés : l'interrupteur ajoute les épuisés. -->
+              <q-item v-if="soldOutCount || showSoldOut" tag="label" dense class="filter-option">
                 <q-item-section avatar><q-icon name="inventory_2" size="20px" color="grey-7" /></q-item-section>
-                <q-item-section>En stock uniquement</q-item-section>
-                <q-item-section side><q-toggle v-model="onlyInStock" dense color="primary" /></q-item-section>
+                <q-item-section>
+                  <q-item-label>{{ $t('shop.showSoldOut') }}</q-item-label>
+                  <q-item-label caption>{{ $t('common.articles', soldOutCount) }}</q-item-label>
+                </q-item-section>
+                <q-item-section side><q-toggle v-model="showSoldOut" dense color="primary" /></q-item-section>
               </q-item>
               <q-item v-if="saleCount || onlyOnSale" tag="label" dense class="filter-option">
                 <q-item-section avatar><q-icon name="local_offer" size="20px" color="negative" /></q-item-section>
                 <q-item-section>
-                  <q-item-label>En promotion</q-item-label>
-                  <q-item-label caption>{{ saleCount }} article{{ saleCount > 1 ? 's' : '' }}</q-item-label>
+                  <q-item-label>{{ $t('shop.onSale') }}</q-item-label>
+                  <q-item-label caption>{{ $t('common.articles', saleCount) }}</q-item-label>
                 </q-item-section>
                 <q-item-section side><q-toggle v-model="onlyOnSale" dense color="negative" /></q-item-section>
               </q-item>
@@ -96,7 +100,7 @@
               v-if="sizeFacets.length"
               class="filter-section"
               header-class="filter-section__header"
-              label="Tailles"
+              :label="$t('shop.sizes')"
               :caption="selectedSizes.join(', ')"
               default-opened
             >
@@ -113,7 +117,7 @@
                   @click="toggle(selectedSizes, size.value)"
                 >
                   {{ size.value }}
-                  <q-tooltip>{{ size.count }} article{{ size.count > 1 ? 's' : '' }}</q-tooltip>
+                  <q-tooltip>{{ $t('common.articles', size.count) }}</q-tooltip>
                 </button>
               </div>
             </q-expansion-item>
@@ -123,7 +127,7 @@
               v-if="colorFacets.length"
               class="filter-section"
               header-class="filter-section__header"
-              label="Couleurs"
+              :label="$t('shop.colors')"
               :caption="selectedColors.join(', ')"
               default-opened
             >
@@ -153,7 +157,7 @@
               v-if="priceBounds.max > priceBounds.min"
               class="filter-section"
               header-class="filter-section__header"
-              label="Prix"
+              :label="$t('shop.price')"
               default-opened
             >
               <q-range
@@ -167,12 +171,12 @@
               />
               <div class="row no-wrap items-center q-mt-xs">
                 <div class="price-pill">
-                  <span class="price-pill__label">Min</span>
+                  <span class="price-pill__label">{{ $t('shop.min') }}</span>
                   {{ formatPrice(priceRange.min) }}
                 </div>
                 <span class="q-px-sm text-grey-6">—</span>
                 <div class="price-pill">
-                  <span class="price-pill__label">Max</span>
+                  <span class="price-pill__label">{{ $t('shop.max') }}</span>
                   {{ formatPrice(priceRange.max) }}
                 </div>
               </div>
@@ -185,7 +189,7 @@
               flat
               no-caps
               color="primary"
-              label="Effacer"
+              :label="$t('shop.clear')"
               :disable="!activeFilterCount"
               @click="resetFilters"
             />
@@ -194,7 +198,7 @@
               unelevated
               no-caps
               color="primary"
-              :label="`Voir ${filteredProducts.length} article${filteredProducts.length > 1 ? 's' : ''}`"
+              :label="$t('shop.seeResults', filteredProducts.length)"
               @click="filtersOpen = false"
             />
           </div>
@@ -217,7 +221,7 @@
         >
           <q-tab :name="ALL_CATEGORIES">
             <div class="row items-center no-wrap q-gutter-x-xs">
-              <span>Tout</span>
+              <span>{{ $t('shop.all') }}</span>
               <q-badge rounded color="grey-3" text-color="grey-8" :label="categoryTotal" />
             </div>
           </q-tab>
@@ -245,7 +249,7 @@
         <div class="row items-center justify-between q-mb-sm q-gutter-y-sm">
           <div class="text-primary-1 text-subtitle1">
             <template v-if="!loading">
-              {{ filteredProducts.length }} article{{ filteredProducts.length > 1 ? 's' : '' }}
+              {{ $t('common.articles', filteredProducts.length) }}
             </template>
           </div>
           <q-select
@@ -256,7 +260,7 @@
             dense
             standout
             bg-color="white"
-            label="Trier par"
+            :label="$t('shop.sortBy')"
             style="min-width: 200px"
           />
         </div>
@@ -274,7 +278,7 @@
           >
             {{ chip.label }}
           </q-chip>
-          <q-btn flat dense no-caps size="sm" color="primary" label="Tout effacer" @click="resetFilters" />
+          <q-btn flat dense no-caps size="sm" color="primary" :label="$t('shop.clearAll')" @click="resetFilters" />
         </div>
 
         <!-- Chargement -->
@@ -291,17 +295,17 @@
         <!-- Erreur -->
         <div v-else-if="error" class="column items-center text-center q-pa-xl">
           <q-icon name="cloud_off" size="56px" color="grey-6" />
-          <div class="text-h6 q-mt-md">{{ error }}</div>
-          <q-btn class="q-mt-md" unelevated color="primary" icon="refresh" label="Réessayer" @click="fetchData" />
+          <div class="text-h6 q-mt-md">{{ $t(error) }}</div>
+          <q-btn class="q-mt-md" unelevated color="primary" icon="refresh" :label="$t('common.retry')" @click="fetchData" />
         </div>
 
         <!-- Aucun résultat -->
         <div v-else-if="!filteredProducts.length" class="column items-center text-center q-pa-xl">
           <q-icon name="search_off" size="56px" color="grey-6" />
           <div class="text-h6 q-mt-md">
-            {{ onlyOnSale && !saleCount ? 'Aucune promotion en cours pour le moment' : 'Aucun article ne correspond à votre recherche' }}
+            {{ onlyOnSale && !saleCount ? $t('shop.noPromo') : $t('shop.noResults') }}
           </div>
-          <q-btn class="q-mt-md" flat color="primary" icon="filter_alt_off" label="Réinitialiser les filtres" @click="resetFilters" />
+          <q-btn class="q-mt-md" flat color="primary" icon="filter_alt_off" :label="$t('shop.resetFilters')" @click="resetFilters" />
         </div>
 
         <!-- Grille -->
@@ -325,7 +329,7 @@
             <div class="text-caption text-grey-8 q-mb-sm">
               {{ visibleProducts.length }} sur {{ filteredProducts.length }} articles
             </div>
-            <q-btn unelevated color="primary" label="Voir plus" @click="visibleCount += PAGE_SIZE" />
+            <q-btn unelevated color="primary" :label="$t('shop.seeMore')" @click="visibleCount += PAGE_SIZE" />
           </div>
         </template>
       </div>
@@ -337,6 +341,8 @@
 <script>
 import { ref, computed, onMounted, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
+import { useI18n } from 'vue-i18n'
+import { intlLocale } from 'src/boot/i18n'
 import ProductTwo from 'components/ProductTwo.vue'
 import { api } from 'src/boot/axios'
 import { formatPrice, productCard } from 'src/utils/products'
@@ -378,6 +384,7 @@ export default {
   components: { ProductTwo },
 
   setup() {
+    const { t } = useI18n()
     const route = useRoute()
     const router = useRouter()
 
@@ -394,7 +401,12 @@ export default {
     const search = ref('')
     const selectedSizes = ref([])
     const selectedColors = ref([])
-    const onlyInStock = ref(false)
+    // Sold-out products are hidden unless the visitor asks for them (?stock=all).
+    const onlyInStock = ref(true)
+    const showSoldOut = computed({
+      get: () => !onlyInStock.value,
+      set: (value) => { onlyInStock.value = !value },
+    })
     const onlyOnSale = ref(false)
     // A collection narrows the products loaded from the API, the other filters apply on top of it.
     const collectionSlug = ref('')
@@ -407,20 +419,20 @@ export default {
       search.value = queryString(query.q)
       selectedSizes.value = splitQuery(query.tailles)
       selectedColors.value = splitQuery(query.couleurs)
-      onlyInStock.value = query.stock === '1'
+      onlyInStock.value = query.stock !== 'all'
       onlyOnSale.value = query.promo === '1'
       collectionSlug.value = queryString(query.collection)
       sort.value = queryString(query.tri) || DEFAULT_SORT
     }
     applyQuery(route.query)
 
-    const sortOptions = [
-      { label: 'Pertinence', value: 'relevance' },
-      { label: 'Nouveautés', value: 'newest' },
-      { label: 'Prix croissant', value: 'price-asc' },
-      { label: 'Prix décroissant', value: 'price-desc' },
-      { label: 'Nom (A → Z)', value: 'name' },
-    ]
+    const sortOptions = computed(() => [
+      { label: t('shop.sort.relevance'), value: 'relevance' },
+      { label: t('shop.sort.newest'), value: 'newest' },
+      { label: t('shop.sort.priceAsc'), value: 'price-asc' },
+      { label: t('shop.sort.priceDesc'), value: 'price-desc' },
+      { label: t('shop.sort.name'), value: 'name' },
+    ])
 
     const priceBounds = computed(() => {
       if (!products.value.length) return { min: 0, max: 0 }
@@ -491,7 +503,7 @@ export default {
       }))
 
       if (products.value.some(product => product.categorySlug === UNCATEGORIZED)) {
-        list.push({ slug: UNCATEGORIZED, name: 'Autres', description: null, count: counts.get(UNCATEGORIZED) ?? 0 })
+        list.push({ slug: UNCATEGORIZED, name: t('shop.otherCategory'), description: null, count: counts.get(UNCATEGORIZED) ?? 0 })
       }
 
       return list
@@ -505,19 +517,21 @@ export default {
 
     const heading = computed(() => {
       if (currentCollection.value) {
-        return { overline: 'Collection', title: currentCollection.value.title, description: currentCollection.value.description }
+        return { overline: t('collection.overline'), title: currentCollection.value.title, description: currentCollection.value.description }
       }
       if (currentCategory.value) {
         return { title: currentCategory.value.name, description: currentCategory.value.description }
       }
       if (onlyOnSale.value) {
-        return { title: 'Promotions', description: 'Profitez de nos prix réduits, dans la limite des stocks disponibles.' }
+        return { title: t('home.onSale'), description: t('shop.promoDescription') }
       }
 
       return null
     })
 
     const saleCount = computed(() => products.value.filter(product => product.isOnSale).length)
+    const soldOutCount = computed(() => products.value
+      .filter(product => !product.variants.some(variant => variant.stock > 0)).length)
 
     const allSizes = computed(() => [...new Set(
       products.value.flatMap(product => product.variants.map(variant => variant.size))
@@ -529,7 +543,7 @@ export default {
         if (!colors.has(variant.color)) colors.set(variant.color, variant.color_code || '#BDBDBD')
       }))
 
-      return [...colors].sort(([a], [b]) => a.localeCompare(b, 'fr'))
+      return [...colors].sort(([a], [b]) => a.localeCompare(b, intlLocale()))
     })
 
     const sizeFacets = computed(() => {
@@ -549,7 +563,7 @@ export default {
         case 'newest': return [...list].sort((a, b) => b.id - a.id)
         case 'price-asc': return [...list].sort((a, b) => a.priceValue - b.priceValue)
         case 'price-desc': return [...list].sort((a, b) => b.priceValue - a.priceValue)
-        case 'name': return [...list].sort((a, b) => a.title.localeCompare(b.title, 'fr'))
+        case 'name': return [...list].sort((a, b) => a.title.localeCompare(b.title, intlLocale()))
         default: return list
       }
     })
@@ -559,7 +573,7 @@ export default {
     const activeChips = computed(() => [
       ...(collectionSlug.value ? [{
         key: 'collection',
-        label: `Collection ${currentCollection.value?.title ?? collectionSlug.value}`,
+        label: t('shop.chip.collection', { name: currentCollection.value?.title ?? collectionSlug.value }),
         remove: () => { collectionSlug.value = '' },
       }] : []),
       ...(currentCategory.value ? [{
@@ -567,12 +581,12 @@ export default {
         label: currentCategory.value.name,
         remove: () => { selectedCategory.value = ALL_CATEGORIES },
       }] : []),
-      ...(search.value ? [{ key: 'q', label: `« ${search.value} »`, remove: () => { search.value = '' } }] : []),
-      ...(onlyInStock.value ? [{ key: 'stock', label: 'En stock', remove: () => { onlyInStock.value = false } }] : []),
-      ...(onlyOnSale.value ? [{ key: 'promo', label: 'En promotion', remove: () => { onlyOnSale.value = false } }] : []),
+      ...(search.value ? [{ key: 'q', label: t('common.quote', { text: search.value }), remove: () => { search.value = '' } }] : []),
+      ...(showSoldOut.value ? [{ key: 'stock', label: t('shop.chip.soldOutShown'), remove: () => { onlyInStock.value = true } }] : []),
+      ...(onlyOnSale.value ? [{ key: 'promo', label: t('shop.onSale'), remove: () => { onlyOnSale.value = false } }] : []),
       ...selectedSizes.value.map(size => ({
         key: `size-${size}`,
-        label: `Taille ${size}`,
+        label: t('cart.size', { size }),
         remove: () => toggle(selectedSizes.value, size),
       })),
       ...selectedColors.value.map(color => ({
@@ -601,7 +615,7 @@ export default {
       search.value = ''
       selectedSizes.value = []
       selectedColors.value = []
-      onlyInStock.value = false
+      onlyInStock.value = true
       onlyOnSale.value = false
       priceRange.value = { ...priceBounds.value }
     }
@@ -624,7 +638,7 @@ export default {
         ...(search.value ? { q: search.value } : {}),
         ...(selectedSizes.value.length ? { tailles: selectedSizes.value.join(',') } : {}),
         ...(selectedColors.value.length ? { couleurs: selectedColors.value.join(',') } : {}),
-        ...(onlyInStock.value ? { stock: '1' } : {}),
+        ...(showSoldOut.value ? { stock: 'all' } : {}),
         ...(onlyOnSale.value ? { promo: '1' } : {}),
         ...(priceFiltered.value ? { prix: `${priceRange.value.min}-${priceRange.value.max}` } : {}),
         ...(sort.value !== DEFAULT_SORT ? { tri: sort.value } : {}),
@@ -692,7 +706,8 @@ export default {
       } catch (requestError) {
         if (request !== lastRequest) return
         console.error('Impossible de charger les produits :', requestError)
-        error.value = 'Impossible de charger les produits.'
+        // A translation key, shown with $t().
+        error.value = 'shop.loadError'
       } finally {
         if (request === lastRequest) loading.value = false
       }
@@ -729,6 +744,8 @@ export default {
       selectedSizes,
       selectedColors,
       onlyInStock,
+      showSoldOut,
+      soldOutCount,
       onlyOnSale,
       sort,
       sortOptions,
@@ -757,7 +774,7 @@ export default {
 }
 
 .category-tabs :deep(.q-tab) {
-   
+
     background-color: white;
     height: 40.6px;
     border-radius: 20px;
@@ -766,7 +783,7 @@ export default {
 }
 
 .category-tabs :deep(.q-tab.q-tab--active) {
-   
+
     background-color: $primary;
     height: 40.6px;
     border-radius: 20px;

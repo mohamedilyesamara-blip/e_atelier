@@ -19,15 +19,15 @@ class ContactController extends Controller
             'email' => ['required', 'email', 'max:255'],
             'message' => ['required', 'string', 'min:10', 'max:5000'],
         ], [
-            'required' => 'Ce champ est requis.',
-            'max' => 'Ce champ est trop long.',
-            'email' => 'L’adresse email n’est pas valide.',
-            'message.min' => 'Le message est trop court.',
+            'required' => __('shop.required'),
+            'max' => __('shop.too_long'),
+            'email' => __('shop.email_invalid'),
+            'message.min' => __('shop.message_too_short'),
         ]);
 
         Mail::to(config('mail.contact_address'))
             ->send(new ContactMessage($data['name'], $data['email'], $data['message']));
 
-        return response()->json(['message' => 'Message envoyé.'], 201);
+        return response()->json(['message' => __('shop.message_sent')], 201);
     }
 }

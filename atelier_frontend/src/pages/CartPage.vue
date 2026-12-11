@@ -2,21 +2,21 @@
   <q-page class="q-px-md q-py-lg">
     <div class="cart-container">
       <q-breadcrumbs class="q-mb-lg text-grey-7" active-color="primary">
-        <q-breadcrumbs-el label="Accueil" icon="home" to="/" />
-        <q-breadcrumbs-el label="Boutique" to="/shop" />
-        <q-breadcrumbs-el label="Panier" />
+        <q-breadcrumbs-el :label="$t('nav.home')" icon="home" to="/" />
+        <q-breadcrumbs-el :label="$t('nav.shop')" to="/shop" />
+        <q-breadcrumbs-el :label="$t('nav.cart')" />
       </q-breadcrumbs>
 
       <h1 class="text-h4 text-primary q-mt-none q-mb-lg">
-        {{ step === 'cart' ? 'Mon panier' : 'Finaliser ma commande' }}
+        {{ step === 'cart' ? $t('nav.myCart') : $t('cart.checkoutTitle') }}
       </h1>
 
       <!-- Panier vide -->
       <div v-if="cart.isEmpty" class="column items-center text-center bg-white rounded-borders q-pa-xl">
         <q-icon name="shopping_cart" size="64px" color="grey-5" />
-        <div class="text-h6 q-mt-md">Votre panier est vide</div>
-        <p class="text-grey-7">Parcourez la boutique et ajoutez les articles qui vous plaisent.</p>
-        <q-btn unelevated color="primary" icon="storefront" label="Découvrir la boutique" to="/shop" />
+        <div class="text-h6 q-mt-md">{{ $t('cart.empty') }}</div>
+        <p class="text-grey-7">{{ $t('cart.emptyHint') }}</p>
+        <q-btn unelevated color="primary" icon="storefront" :label="$t('common.discoverShop')" to="/shop" />
       </div>
 
       <div v-else class="row q-col-gutter-lg">
@@ -44,14 +44,14 @@
                   {{ item.title }}
                 </router-link>
                 <div class="row items-center q-gutter-x-sm text-grey-8 q-mt-xs">
-                  <span>Taille {{ item.size }}</span>
+                  <span>{{ $t('cart.size', { size: item.size }) }}</span>
                   <span>·</span>
                   <span v-if="item.colorCode" class="color-dot" :style="{ backgroundColor: item.colorCode }" />
                   <span>{{ item.color }}</span>
                 </div>
                 <div class="row items-center q-gutter-x-xs text-grey-8 q-mt-xs">
                   <ProductPrice :price="item.originalPrice ?? item.price" :current-price="item.price" />
-                  <span>l’unité</span>
+                  <span>{{ $t('cart.perUnit') }}</span>
                 </div>
 
                 <div class="row items-center q-gutter-sm q-mt-sm">
@@ -60,7 +60,7 @@
                       flat
                       dense
                       icon="remove"
-                      aria-label="Diminuer la quantité"
+                      :aria-label="$t('common.decrease')"
                       :disable="item.quantity <= 1"
                       @click="cart.setQuantity(item.variantId, item.quantity - 1)"
                     />
@@ -69,15 +69,15 @@
                       flat
                       dense
                       icon="add"
-                      aria-label="Augmenter la quantité"
+                      :aria-label="$t('common.increase')"
                       :disable="item.quantity >= cart.maxFor(item)"
                       @click="cart.setQuantity(item.variantId, item.quantity + 1)"
                     />
                   </div>
-                  <q-btn flat dense no-caps color="negative" icon="delete_outline" label="Supprimer" @click="removeItem(item)" />
+                  <q-btn flat dense no-caps color="negative" icon="delete_outline" :label="$t('cart.remove')" @click="removeItem(item)" />
                 </div>
                 <div v-if="item.quantity >= cart.maxFor(item)" class="text-caption text-grey-7 q-mt-xs">
-                  Quantité maximale disponible atteinte
+                  {{ $t('cart.maxReached') }}
                 </div>
                 <div v-if="itemErrors[item.variantId]" class="text-caption text-negative q-mt-xs">
                   {{ itemErrors[item.variantId] }}
@@ -93,8 +93,8 @@
           <!-- Étape 2 : coordonnées -->
           <q-card v-else flat class="rounded-borders">
             <q-card-section>
-              <div class="text-h6">Vos coordonnées</div>
-              <div class="text-grey-7">Nous vous contacterons pour confirmer votre commande avant l’expédition.</div>
+              <div class="text-h6">{{ $t('checkout.title') }}</div>
+              <div class="text-grey-7">{{ $t('checkout.subtitle') }}</div>
             </q-card-section>
 
             <q-card-section>
@@ -103,10 +103,10 @@
                   v-model.trim="customer.first_name"
                   class="col-12 col-sm-6"
                   outlined
-                  label="Prénom *"
+                  :label="$t('checkout.firstName')"
                   autocomplete="given-name"
                   maxlength="100"
-                  :rules="[required('Votre prénom est requis')]"
+                  :rules="[required($t('checkout.firstNameRequired'))]"
                   :error="!!fieldErrors.first_name"
                   :error-message="fieldErrors.first_name"
                 />
@@ -114,10 +114,10 @@
                   v-model.trim="customer.last_name"
                   class="col-12 col-sm-6"
                   outlined
-                  label="Nom *"
+                  :label="$t('checkout.lastName')"
                   autocomplete="family-name"
                   maxlength="100"
-                  :rules="[required('Votre nom est requis')]"
+                  :rules="[required($t('checkout.lastNameRequired'))]"
                   :error="!!fieldErrors.last_name"
                   :error-message="fieldErrors.last_name"
                 />
@@ -126,10 +126,10 @@
                   class="col-12 col-sm-6"
                   outlined
                   type="tel"
-                  label="Téléphone *"
+                  :label="$t('checkout.phone')"
                   placeholder="05 55 12 34 56"
                   autocomplete="tel"
-                  :rules="[required('Votre numéro est requis'), validPhone]"
+                  :rules="[required($t('checkout.phoneRequired')), validPhone]"
                   :error="!!fieldErrors.phone"
                   :error-message="fieldErrors.phone"
                 >
@@ -140,7 +140,7 @@
                   class="col-12 col-sm-6"
                   outlined
                   type="email"
-                  label="Email (optionnel)"
+                  :label="$t('checkout.email')"
                   autocomplete="email"
                   :rules="[validEmail]"
                   :error="!!fieldErrors.email"
@@ -152,7 +152,7 @@
                   v-model="customer.wilaya_id"
                   class="col-12 col-sm-6"
                   outlined
-                  label="Wilaya *"
+                  :label="$t('checkout.wilaya')"
                   :options="wilayaOptions"
                   option-value="id"
                   option-label="label"
@@ -163,7 +163,7 @@
                   hide-selected
                   input-debounce="0"
                   :loading="wilayasLoading"
-                  :rules="[required('Choisissez votre wilaya')]"
+                  :rules="[required($t('checkout.wilayaRequired'))]"
                   :error="!!fieldErrors.wilaya_id"
                   :error-message="fieldErrors.wilaya_id"
                   @filter="filterWilayas"
@@ -174,22 +174,22 @@
                     <q-item v-bind="itemProps">
                       <q-item-section>{{ opt.label }}</q-item-section>
                       <q-item-section side class="text-caption">
-                        {{ opt.delivery_price === null ? 'Prix par téléphone' : formatPrice(opt.delivery_price) }}
+                        {{ opt.delivery_price === null ? $t('checkout.priceByPhone') : formatPrice(opt.delivery_price) }}
                       </q-item-section>
                     </q-item>
                   </template>
                   <template #no-option>
-                    <q-item><q-item-section class="text-grey-7">Aucune wilaya trouvée</q-item-section></q-item>
+                    <q-item><q-item-section class="text-grey-7">{{ $t('checkout.noWilaya') }}</q-item-section></q-item>
                   </template>
                 </q-select>
                 <q-input
                   v-model.trim="customer.commune"
                   class="col-12 col-sm-6"
                   outlined
-                  label="Commune *"
+                  :label="$t('checkout.commune')"
                   autocomplete="address-level2"
                   maxlength="100"
-                  :rules="[required('Votre commune est requise')]"
+                  :rules="[required($t('checkout.communeRequired'))]"
                   :error="!!fieldErrors.commune"
                   :error-message="fieldErrors.commune"
                 >
@@ -201,8 +201,8 @@
                   outlined
                   autogrow
                   type="textarea"
-                  label="Adresse ou lien de localisation (optionnel)"
-                  hint="Rue, numéro, bâtiment… ou collez un lien Google Maps pour une position exacte"
+                  :label="$t('checkout.address')"
+                  :hint="$t('checkout.addressHint')"
                   autocomplete="street-address"
                   maxlength="500"
                   :error="!!fieldErrors.address"
@@ -218,7 +218,7 @@
                       :href="customer.address"
                       target="_blank"
                       rel="noopener"
-                      title="Vérifier la localisation"
+                      :title="$t('checkout.checkLocation')"
                     />
                   </template>
                 </q-input>
@@ -228,8 +228,8 @@
                   outlined
                   autogrow
                   type="textarea"
-                  label="Informations complémentaires (optionnel)"
-                  hint="Horaires de livraison, point de repère, précision sur un article…"
+                  :label="$t('checkout.note')"
+                  :hint="$t('checkout.noteHint')"
                   maxlength="1000"
                   counter
                   :error="!!fieldErrors.note"
@@ -243,22 +243,22 @@
 
           <q-btn
             v-if="step === 'cart'"
-            class="q-mt-md"
+            class="q-mt-md rtl-flip"
             flat
             no-caps
             color="primary"
             icon="arrow_back"
-            label="Continuer mes achats"
+            :label="$t('common.continueShopping')"
             to="/shop"
           />
           <q-btn
             v-else
-            class="q-mt-md"
+            class="q-mt-md rtl-flip"
             flat
             no-caps
             color="primary"
             icon="arrow_back"
-            label="Retour au panier"
+            :label="$t('cart.backToCart')"
             :disable="submitting"
             @click="step = 'cart'"
           />
@@ -268,43 +268,43 @@
         <div class="col-12 col-md-4">
           <q-card flat class="summary rounded-borders">
             <q-card-section>
-              <div class="text-h6">Récapitulatif</div>
+              <div class="text-h6">{{ $t('cart.summary') }}</div>
             </q-card-section>
             <q-card-section class="q-pt-none">
               <div class="row justify-between q-mb-sm">
-                <span>Articles ({{ cart.count }})</span>
+                <span>{{ $t('cart.itemsCount', { n: cart.count }) }}</span>
                 <span>{{ formatPrice(cart.total + cart.savings) }}</span>
               </div>
               <div v-if="cart.savings > 0" class="row justify-between text-negative q-mb-sm">
-                <span>Promotions</span>
+                <span>{{ $t('home.onSale') }}</span>
                 <span>-{{ formatPrice(cart.savings) }}</span>
               </div>
               <div class="row justify-between q-mb-sm" :class="{ 'text-grey-7': deliveryPrice === null }">
-                <span>Livraison<template v-if="selectedWilaya"> ({{ selectedWilaya.name }})</template></span>
-                <span v-if="!selectedWilaya">Selon la wilaya</span>
-                <span v-else-if="deliveryPrice === null">Communiquée par téléphone</span>
+                <span>{{ $t('cart.delivery') }}<template v-if="selectedWilaya"> ({{ selectedWilaya.name }})</template></span>
+                <span v-if="!selectedWilaya">{{ $t('cart.deliveryByWilaya') }}</span>
+                <span v-else-if="deliveryPrice === null">{{ $t('cart.deliveryByPhone') }}</span>
                 <span v-else>{{ formatPrice(deliveryPrice) }}</span>
               </div>
               <q-separator class="q-my-md" />
               <div class="row justify-between text-h6">
-                <span>Total</span>
+                <span>{{ $t('cart.total') }}</span>
                 <span class="text-primary">{{ formatPrice(grandTotal) }}</span>
               </div>
               <div class="row items-center no-wrap q-mt-md text-grey-8">
                 <q-icon name="payments" size="20px" class="q-mr-sm" />
-                <span>Paiement à la livraison, en espèces.</span>
+                <span>{{ $t('cart.cashOnDelivery') }}</span>
               </div>
             </q-card-section>
             <q-card-actions class="q-pa-md">
               <q-btn
                 v-if="step === 'cart'"
-                class="full-width"
+                class="full-width rtl-flip"
                 size="lg"
                 unelevated
                 no-caps
                 color="primary"
                 icon-right="arrow_forward"
-                label="Valider mon panier"
+                :label="$t('cart.validate')"
                 :loading="refreshing"
                 @click="goToCheckout"
               />
@@ -316,7 +316,7 @@
                 no-caps
                 color="primary"
                 icon="check"
-                label="Confirmer la commande"
+                :label="$t('cart.confirmOrder')"
                 :loading="submitting"
                 @click="form?.submit()"
               />
@@ -332,6 +332,7 @@
 import { computed, onMounted, reactive, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { useQuasar } from 'quasar'
+import { useI18n } from 'vue-i18n'
 import ProductPrice from 'components/ProductPrice.vue'
 import { api } from 'src/boot/axios'
 import { useCartStore } from 'src/stores/cart'
@@ -345,6 +346,7 @@ export default {
 
   setup() {
     const $q = useQuasar()
+    const { t } = useI18n()
     const router = useRouter()
     const cart = useCartStore()
 
@@ -404,8 +406,8 @@ export default {
     const addressIsLink = computed(() => /^https?:\/\/\S+$/i.test(customer.address))
 
     const required = (message) => (value) => !!value || message
-    const validPhone = (value) => PHONE_PATTERN.test(value.replace(/[\s.\-()]/g, '')) || 'Numéro de téléphone invalide'
-    const validEmail = (value) => !value || EMAIL_PATTERN.test(value) || 'Adresse email invalide'
+    const validPhone = (value) => PHONE_PATTERN.test(value.replace(/[\s.\-()]/g, '')) || t('checkout.phoneInvalid')
+    const validEmail = (value) => !value || EMAIL_PATTERN.test(value) || t('checkout.emailInvalid')
 
     const refreshCart = async () => {
       refreshing.value = true
@@ -421,10 +423,10 @@ export default {
     const removeItem = (item) => {
       cart.remove(item.variantId)
       $q.notify({
-        message: `${item.title} retiré du panier`,
+        message: t('cart.removed', { title: item.title }),
         timeout: 4000,
         actions: [{
-          label: 'Annuler',
+          label: t('common.undo'),
           color: 'white',
           handler: () => cart.add(
             { id: item.productId, title: item.title, price: item.originalPrice ?? item.price, current_price: item.price },
@@ -476,7 +478,7 @@ export default {
         const errors = error.response?.status === 422 ? error.response.data.errors ?? {} : null
 
         if (!errors) {
-          $q.notify({ type: 'negative', message: 'La commande n’a pas pu être envoyée. Vérifiez votre connexion et réessayez.' })
+          $q.notify({ type: 'negative', message: t('checkout.failed') })
           return
         }
 
@@ -505,8 +507,8 @@ export default {
           $q.notify({
             type: 'warning',
             message: priceChanged
-              ? 'Le prix de certains articles a changé. Votre panier a été mis à jour : vérifiez-le avant de commander.'
-              : 'Certains articles ne sont plus disponibles en quantité suffisante. Votre panier a été mis à jour.',
+              ? t('checkout.pricesChanged')
+              : t('checkout.stockChanged'),
           })
         }
       } finally {

@@ -2,8 +2,8 @@
   <q-page class="q-px-md q-py-lg">
     <div class="product-container">
       <q-breadcrumbs class="q-mb-lg text-grey-7" active-color="primary">
-        <q-breadcrumbs-el label="Accueil" icon="home" to="/" />
-        <q-breadcrumbs-el label="Boutique" to="/shop" />
+        <q-breadcrumbs-el :label="$t('nav.home')" icon="home" to="/" />
+        <q-breadcrumbs-el :label="$t('nav.shop')" to="/shop" />
         <q-breadcrumbs-el
           v-if="product?.category"
           :label="product.category.name"
@@ -29,15 +29,15 @@
       <!-- Erreur -->
       <div v-else-if="error" class="column items-center text-center q-pa-xl">
         <q-icon name="sentiment_dissatisfied" size="64px" color="grey-5" />
-        <div class="text-h6 q-mt-md">{{ error }}</div>
+        <div class="text-h6 q-mt-md">{{ $t(error) }}</div>
         <div class="row q-gutter-sm q-mt-lg">
-          <q-btn flat color="primary" icon="arrow_back" label="Retour à la boutique" to="/shop" />
+          <q-btn flat color="primary" class="rtl-flip" icon="arrow_back" :label="$t('common.backToShop')" to="/shop" />
           <q-btn
             v-if="canRetry"
             unelevated
             color="primary"
             icon="refresh"
-            label="Réessayer"
+            :label="$t('common.retry')"
             @click="fetchProduct(route.params.id)"
           />
         </div>
@@ -60,7 +60,7 @@
             control-text-color="secondary"
           >
             <q-carousel-slide v-for="(image, index) in images" :key="image.lg" :name="index" class="q-pa-none">
-              <q-img :src="image.lg" :alt="`${product.title} – photo ${index + 1}`" fit="contain" class="full-height" />
+              <q-img :src="image.lg" :alt="$t('product.photoAlt', { title: product.title, n: index + 1 })" fit="contain" class="full-height" />
             </q-carousel-slide>
 
             <template #control>
@@ -72,7 +72,7 @@
                   color="white"
                   text-color="primary"
                   :icon="fullscreen ? 'fullscreen_exit' : 'fullscreen'"
-                  :aria-label="fullscreen ? 'Quitter le plein écran' : 'Agrandir l’image'"
+                  :aria-label="fullscreen ? $t('product.exitFullscreen') : $t('product.enlarge')"
                   @click="fullscreen = !fullscreen"
                 />
               </q-carousel-control>
@@ -80,7 +80,7 @@
           </q-carousel>
           <div v-else class="product-media column flex-center bg-secondary rounded-borders text-grey-7">
             <q-icon name="image_not_supported" size="48px" />
-            <div class="q-mt-sm">Aucune image disponible</div>
+            <div class="q-mt-sm">{{ $t('product.noImage') }}</div>
           </div>
 
           <!-- Miniatures -->
@@ -91,11 +91,11 @@
               type="button"
               class="thumbnail bg-secondary rounded-borders"
               :class="{ 'thumbnail--active': slide === index }"
-              :aria-label="`Voir la photo ${index + 1}`"
+              :aria-label="$t('product.seePhoto', { n: index + 1 })"
               :aria-pressed="slide === index"
               @click="slide = index"
             >
-              <q-img :src="image.sm" :alt="`${product.title} – miniature ${index + 1}`" fit="cover" class="full-height" />
+              <q-img :src="image.sm" :alt="$t('product.thumbnailAlt', { title: product.title, n: index + 1 })" fit="cover" class="full-height" />
             </button>
           </div>
         </div>
@@ -118,15 +118,15 @@
             />
             <div v-if="saleEndsAt" class="row items-center q-gutter-x-xs text-negative q-mt-xs">
               <q-icon name="schedule" size="18px" />
-              <span>Offre valable jusqu’au {{ saleEndsAt }}</span>
+              <span>{{ $t('product.saleEndsAt', { date: saleEndsAt }) }}</span>
             </div>
-            
+
 
             <!-- Description -->
             <q-list v-if="product.description" class="q-mt-xs text-primary-1" separator>
               <q-expansion-item
                 default-opened
-                label="Description"
+                :label="$t('product.description')"
                 header-class="text-subtitle1 q-px-none"
               >
                 <p class="q-mb-md description">{{ product.description }}</p>
@@ -139,7 +139,7 @@
             <div v-if="sizeOptions.length">
               <div class="row items-center justify-between q-mb-sm">
                 <div class="text-subtitle1">
-                  Taille : <span class="text-weight-medium">{{ selectedSize || '—' }}</span>
+                  {{ $t('product.size') }} <span class="text-weight-medium">{{ selectedSize || '—' }}</span>
                 </div>
               </div>
               <div class="row q-gutter-sm">
@@ -154,7 +154,7 @@
                   :color="selectedSize === size.value ? 'primary' : 'grey-2'"
                   :text-color="selectedSize === size.value ? 'white' : 'dark'"
                   :aria-pressed="selectedSize === size.value"
-                  :title="size.available ? size.value : `${size.value} – épuisé`"
+                  :title="size.available ? size.value : $t('product.sizeSoldOut', { size: size.value })"
                   @click="selectSize(size.value)"
                 />
               </div>
@@ -163,7 +163,7 @@
             <!-- Couleur -->
             <div v-if="colorOptions.length" class="q-mt-lg">
               <div class="text-subtitle1 q-mb-sm">
-                Couleur : <span class="text-weight-medium">{{ selectedColor || '—' }}</span>
+                {{ $t('product.color') }} <span class="text-weight-medium">{{ selectedColor || '—' }}</span>
               </div>
               <div class="row q-gutter-sm">
                 <button
@@ -176,11 +176,11 @@
                     'color-swatch--unavailable': !color.available,
                   }"
                   :style="{ backgroundColor: color.hex }"
-                  :aria-label="color.available ? color.value : `${color.value} – indisponible dans cette taille`"
+                  :aria-label="color.available ? color.value : $t('product.colorUnavailable', { color: color.value })"
                   :aria-pressed="selectedColor === color.value"
                   @click="selectColor(color.value)"
                 >
-                  <q-tooltip>{{ color.available ? color.value : `${color.value} – indisponible dans cette taille` }}</q-tooltip>
+                  <q-tooltip>{{ color.available ? color.value : $t('product.colorUnavailable', { color: color.value }) }}</q-tooltip>
                 </button>
               </div>
             </div>
@@ -198,7 +198,7 @@
                 {{ availability.label }}
               </q-chip>
               <router-link v-if="quantityInCart" :to="{ name: 'cart' }" class="in-cart-link text-caption q-ml-sm">
-                <q-icon name="shopping_cart" size="16px" /> Déjà {{ quantityInCart }} dans votre panier
+                <q-icon name="shopping_cart" size="16px" /> {{ $t('product.alreadyInCart', { n: quantityInCart }) }}
               </router-link>
             </div>
 
@@ -209,7 +209,7 @@
                   flat
                   dense
                   icon="remove"
-                  aria-label="Diminuer la quantité"
+                  :aria-label="$t('common.decrease')"
                   :disable="!canAddToCart || quantity <= 1"
                   @click="quantity--"
                 />
@@ -218,7 +218,7 @@
                   flat
                   dense
                   icon="add"
-                  aria-label="Augmenter la quantité"
+                  :aria-label="$t('common.increase')"
                   :disable="!canAddToCart || quantity >= maxQuantity"
                   @click="quantity++"
                 />
@@ -231,7 +231,7 @@
                 no-caps
                 color="primary"
                 icon="add_shopping_cart"
-                label="Ajouter au panier"
+                :label="$t('product.addToCart')"
                 :disable="!canAddToCart"
                 @click="addCart"
               />
@@ -245,7 +245,7 @@
 
       <!-- Produits similaires -->
       <section v-if="product && relatedProducts.length" class="q-mt-xl q-pt-lg">
-        <h2 class="text-h5 text-primary q-mt-none q-mb-md">Produits similaires</h2>
+        <h2 class="text-h5 text-primary q-mt-none q-mb-md">{{ $t('product.related') }}</h2>
         <div class="row">
           <div v-for="related in relatedProducts" :key="related.id" class="col-6 col-md-3 product-cell">
             <ProductTwo
@@ -269,6 +269,8 @@ import { computed, onMounted, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useCartStore, MAX_QUANTITY_PER_LINE } from 'src/stores/cart'
 import { useQuasar } from 'quasar'
+import { useI18n } from 'vue-i18n'
+import { intlLocale } from 'src/boot/i18n'
 import ProductPrice from 'components/ProductPrice.vue'
 import ProductTwo from 'components/ProductTwo.vue'
 import SizeGuide from 'components/SizeGuide.vue'
@@ -277,19 +279,20 @@ import { productCard, productPhotos } from 'src/utils/products'
 
 const LOW_STOCK_THRESHOLD = 5
 
-// "31 octobre à 23:59"
-const dateFormatter = new Intl.DateTimeFormat('fr-FR', {
+// "31 octobre à 23:59", in the language shown.
+const formatSaleEnd = (date) => new Intl.DateTimeFormat(intlLocale(), {
   day: 'numeric',
   month: 'long',
   hour: '2-digit',
   minute: '2-digit',
-})
+}).format(date)
 
 export default {
   components: { ProductPrice, ProductTwo, SizeGuide },
 
   setup() {
     const $q = useQuasar()
+    const { t } = useI18n()
     const route = useRoute()
     const router = useRouter()
     const cart = useCartStore()
@@ -313,7 +316,7 @@ export default {
       if (!product.value?.is_on_sale || !product.value.sale_ends_at) return ''
 
       const date = new Date(product.value.sale_ends_at)
-      return Number.isNaN(date.getTime()) ? '' : dateFormatter.format(date)
+      return Number.isNaN(date.getTime()) ? '' : formatSaleEnd(date)
     })
 
     const hasStock = (size, color) => variants.value.some(variant =>
@@ -355,19 +358,19 @@ export default {
 
     const availability = computed(() => {
       if (!variants.value.length) {
-        return { color: 'grey-7', icon: 'block', label: 'Produit indisponible' }
+        return { color: 'grey-7', icon: 'block', label: t('product.unavailable') }
       }
       if (!selectedVariant.value) {
-        return { color: 'negative', icon: 'error_outline', label: 'Combinaison taille/couleur indisponible' }
+        return { color: 'negative', icon: 'error_outline', label: t('product.comboUnavailable') }
       }
 
       const { stock } = selectedVariant.value
-      if (stock < 1) return { color: 'negative', icon: 'remove_shopping_cart', label: 'Épuisé' }
+      if (stock < 1) return { color: 'negative', icon: 'remove_shopping_cart', label: t('product.soldOut') }
       if (stock <= LOW_STOCK_THRESHOLD) {
-        return { color: 'warning', icon: 'schedule', label: `Plus que ${stock} en stock` }
+        return { color: 'warning', icon: 'schedule', label: t('product.lowStock', { n: stock }) }
       }
 
-      return { color: 'positive', icon: 'check_circle', label: 'En stock' }
+      return { color: 'positive', icon: 'check_circle', label: t('product.inStock') }
     })
 
     // The color stays as chosen: the availability chip tells when this combination is out of stock.
@@ -410,7 +413,8 @@ export default {
       selectedColor.value = null
 
       if (!id || !/^\d+$/.test(String(id))) {
-        error.value = 'Identifiant de produit invalide.'
+        // Translation keys, shown with $t().
+        error.value = 'product.invalidId'
         loading.value = false
         return
       }
@@ -419,7 +423,7 @@ export default {
         const response = await api.get(`/products/${id}`)
         product.value = {
           ...response.data,
-          title: response.data.title ?? response.data.name ?? 'Produit sans nom',
+          title: response.data.title ?? response.data.name ?? t('product.untitled'),
           price: response.data.price ?? 0,
           variants: response.data.variants ?? [],
         }
@@ -436,7 +440,7 @@ export default {
       } catch (requestError) {
         console.error('Impossible de charger le produit :', requestError)
         const notFound = requestError.response?.status === 404
-        error.value = notFound ? 'Produit introuvable.' : 'Impossible de charger ce produit.'
+        error.value = notFound ? 'product.notFound' : 'product.loadError'
         canRetry.value = !notFound
       } finally {
         loading.value = false
@@ -450,18 +454,18 @@ export default {
       const added = cart.add(product.value, variant, quantity.value, images.value[0]?.sm ?? '')
 
       if (added < 1) {
-        $q.notify({ type: 'warning', message: 'Vous avez déjà tout le stock disponible dans votre panier.' })
+        $q.notify({ type: 'warning', message: t('product.allStockInCart') })
         return
       }
 
       $q.notify({
         type: 'positive',
         icon: 'shopping_cart',
-        message: `${product.value.title} ajouté au panier`,
-        caption: `Taille ${variant.size} · ${variant.color} · Qté ${added}`,
-        position: 'top-right',
+        message: t('product.added', { title: product.value.title }),
+        caption: t('product.addedCaption', { size: variant.size, color: variant.color, n: added }),
+        position: $q.lang.rtl ? 'top-left' : 'top-right',
         timeout: 3000,
-        actions: [{ label: 'Voir le panier', color: 'white', handler: () => router.push({ name: 'cart' }) }],
+        actions: [{ label: t('product.seeCart'), color: 'white', handler: () => router.push({ name: 'cart' }) }],
       })
       quantity.value = 1
     }

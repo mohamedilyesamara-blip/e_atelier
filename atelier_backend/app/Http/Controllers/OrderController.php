@@ -47,14 +47,14 @@ class OrderController extends Controller
             'items.*.quantity' => ['required', 'integer', 'min:1', 'max:20'],
             'items.*.expected_price' => ['sometimes', 'numeric', 'min:0'],
         ], [
-            'required' => 'Ce champ est requis.',
-            'max' => 'Ce champ est trop long.',
-            'email' => 'L’adresse email n’est pas valide.',
-            'phone.regex' => 'Le numéro de téléphone n’est pas valide.',
-            'wilaya_id.required' => 'Choisissez votre wilaya.',
-            'wilaya_id.exists' => 'Nous ne livrons pas dans cette wilaya.',
-            'items.required' => 'Votre panier est vide.',
-            'items.*.variant_id.exists' => 'Un article de votre panier n’existe plus.',
+            'required' => __('shop.required'),
+            'max' => __('shop.too_long'),
+            'email' => __('shop.email_invalid'),
+            'phone.regex' => __('shop.phone_invalid'),
+            'wilaya_id.required' => __('shop.wilaya_required'),
+            'wilaya_id.exists' => __('shop.wilaya_not_delivered'),
+            'items.required' => __('shop.cart_empty'),
+            'items.*.variant_id.exists' => __('shop.item_missing'),
         ]);
 
         $wilaya = Wilaya::findOrFail($data['wilaya_id']);
@@ -150,8 +150,8 @@ class OrderController extends Controller
 
             if ($variant->stock < $item['quantity']) {
                 $errors["items.{$index}.quantity"] = $variant->stock > 0
-                    ? "Stock insuffisant pour {$label} : {$variant->stock} disponible(s)."
-                    : "{$label} est épuisé.";
+                    ? __('shop.stock_insufficient', ['label' => $label, 'stock' => $variant->stock])
+                    : __('shop.sold_out', ['label' => $label]);
             }
         }
 
@@ -181,11 +181,10 @@ class OrderController extends Controller
 
         if (! $unchanged) {
             throw ValidationException::withMessages([
-                'wilaya_id' => sprintf(
-                    'Les frais de livraison pour %s ont changé : %s.',
-                    $wilaya->name,
-                    $current === null ? 'ils vous seront communiqués par téléphone' : Money::format($current),
-                ),
+                'wilaya_id' => __('shop.delivery_changed', [
+                    'wilaya' => $wilaya->name,
+                    'price' => $current === null ? __('shop.delivery_by_phone') : Money::format($current),
+                ]),
             ]);
         }
     }
@@ -210,12 +209,11 @@ class OrderController extends Controller
             $currentPrice = (float) $product->current_price;
 
             if (abs((float) $item['expected_price'] - $currentPrice) >= 0.01) {
-                $errors["items.{$index}.price"] = sprintf(
-                    'Le prix de %s a changé : %s au lieu de %s.',
-                    $product->title,
-                    Money::format($currentPrice),
-                    Money::format($item['expected_price']),
-                );
+                $errors["items.{$index}.price"] = __('shop.price_changed', [
+                    'product' => $product->title,
+                    'current' => Money::format($currentPrice),
+                    'expected' => Money::format($item['expected_price']),
+                ]);
             }
         }
 

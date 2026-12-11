@@ -68,3 +68,20 @@
   color: #fff;
   background: rgba(0, 0, 0, 0.47);
 }
+
+//////////////////////////// ARABE / RTL /////////////////////////
+
+// The brand fonts have no Arabic letters: Arabic text uses Cairo (bundled, see boot/i18n.js).
+html[lang='ar'] {
+  .font-catana,
+  .font-italiana,
+  .font-fleur,
+  body {
+    font-family: 'Cairo', 'catanafont', sans-serif;
+  }
+}
+
+// Arrows (back / forward) point the other way when the site reads right to left.
+[dir='rtl'] .rtl-flip .q-icon {
+  transform: scaleX(-1);
+}

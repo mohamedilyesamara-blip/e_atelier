@@ -7,7 +7,7 @@
       </div>
       <q-card-section class="q-pa-xs">
         <div class="q-pa-xs">
-          <div class="ellipsis" :title="title">{{ title }}</div>
+          <div class="ellipsis text-primary-1" :title="title">{{ title }}</div>
           <ProductPrice
             class="q-mt-xs"
             color="primary"
@@ -25,7 +25,7 @@
         </div> -->
         <q-card-actions align="center" class="product-two__actions">
           <!-- Dense on phones, where two cards share the row. -->
-          <q-btn class="col-12" unelevated no-wrap :dense="$q.screen.xs" color="primary" icon="checkroom" :label="$t('common.discover')" />
+          <q-btn class="col-12" unelevated no-wrap :dense="$q.screen.xs" color="primary" icon="checkroom" :label="$t('common.see')" />
         </q-card-actions>
       </q-card-section>
     </q-card>

@@ -8,6 +8,9 @@
       :data_covers = "home.banners"
     />
 
+    <!-- ************************** CONFIANCE *******************************  -->
+    <!-- <TrustStrip /> -->
+
     <!-- ************************** CONTAINER *******************************  -->
     <div class="home-container">
 
@@ -82,19 +85,7 @@
               :to="{ path: '/shop', query: { promo: '1' } }"
             />
           </div>
-          <div class="row">
-            <div v-for="product in home.onSale" :key="product.id" class="col-6 col-md-3 product-cell">
-              <ProductTwo
-                :id = "product.id"
-                :title = "product.title"
-                :image = "product.image"
-                :srcset = "product.imageSrcset"
-                :price = "product.price"
-                :current-price = "product.currentPrice"
-                :discount-percent = "product.discountPercent"
-              />
-            </div>
-          </div>
+          <ProductRail :products="home.onSale" :label="$t('home.onSale')" />
         </section>
 
         <!--Nouveautés-->
@@ -112,19 +103,7 @@
               :to="{ path: '/shop', query: { tri: 'newest' } }"
             />
           </div>
-          <div class="row">
-            <div v-for="product in home.newArrivals" :key="product.id" class="col-6 col-md-3 product-cell">
-              <ProductTwo
-                :id = "product.id"
-                :title = "product.title"
-                :image = "product.image"
-                :srcset = "product.imageSrcset"
-                :price = "product.price"
-                :current-price = "product.currentPrice"
-                :discount-percent = "product.discountPercent"
-              />
-            </div>
-          </div>
+          <ProductRail :products="home.newArrivals" :label="$t('home.newArrivals')" />
         </section>
 
         <!--Collections-->
@@ -134,7 +113,7 @@
             :data_cover = "collectionCover"
           />
           <div v-if="otherCollections.length" class="row justify-center q-mt-sm">
-            <div v-for="collection in otherCollections" :key="collection.id" class="col-xs-12 col-sm-6 col-md-4 q-pa-sm">
+            <div v-for="collection in otherCollections" :key="collection.id" class="col-xs-6 col-sm-6 col-md-4 q-pa-sm">
                 <CollectionOne
                   :id = "collection.id"
                   :title = "collection.title"
@@ -153,19 +132,7 @@
           <div class="section-header row items-center justify-between q-px-sm">
             <h2 class="section-title text-h3 text-primary">{{ $t('home.popular') }}</h2>
           </div>
-          <div class="row">
-            <div v-for="product in home.popular" :key="product.id" class="col-6 col-md-3 product-cell">
-              <ProductTwo
-                :id = "product.id"
-                :title = "product.title"
-                :image = "product.image"
-                :srcset = "product.imageSrcset"
-                :price = "product.price"
-                :current-price = "product.currentPrice"
-                :discount-percent = "product.discountPercent"
-              />
-            </div>
-          </div>
+          <ProductRail :products="home.popular" :label="$t('home.popular')" />
         </section>
 
         <!--Avis-->
@@ -189,12 +156,13 @@
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import ProductOne from '../components/ProductOne.vue'
-import ProductTwo from '../components/ProductTwo.vue'
 import CoverOne from '../components/covers/CoverOne.vue'
 import CoverTwo from '../components/covers/CoverTwo.vue'
 import CollectionOne from '../components/CollectionOne.vue'
 import CommentOne from '../components/comments/CommentOne.vue'
 import NeedleDivider from '../components/brand/NeedleDivider.vue'
+// import TrustStrip from '../components/TrustStrip.vue'
+import ProductRail from '../components/ProductRail.vue'
 import { useHomeStore } from 'src/stores/home'
 import { photoSrcset } from 'src/utils/products'
 
@@ -234,12 +202,13 @@ export default {
   },
   components : {
       ProductOne,
-      ProductTwo,
       CoverOne,
       CoverTwo,
       CommentOne,
       CollectionOne,
-      NeedleDivider
+      NeedleDivider,
+      // TrustStrip,
+      ProductRail
   }
 }
 </script>

@@ -9,12 +9,15 @@ import '@fontsource/cairo/700.css'
 import fr from 'src/i18n/fr'
 import en from 'src/i18n/en'
 import ar from 'src/i18n/ar'
+import flagFr from 'src/assets/flags/fr.svg'
+import flagGb from 'src/assets/flags/gb.svg'
+import flagDz from 'src/assets/flags/dz.svg'
 
 export const LANGUAGES = [
-  { code: 'fr', label: 'Français', short: 'FR', intl: 'fr-DZ', quasar: quasarFr },
-  { code: 'en', label: 'English', short: 'EN', intl: 'en-GB', quasar: quasarEn },
+  { code: 'fr', label: 'Français', short: 'FR', flag: flagFr, intl: 'fr-DZ', quasar: quasarFr },
+  { code: 'en', label: 'English', short: 'EN', flag: flagGb, intl: 'en-GB', quasar: quasarEn },
   // Western digits (0-9), as used in Algeria.
-  { code: 'ar', label: 'الدارجة', short: 'عربي', intl: 'ar-DZ-u-nu-latn', quasar: quasarAr },
+  { code: 'ar', label: 'العربية', short: 'AR', flag: flagDz, intl: 'ar-DZ-u-nu-latn', quasar: quasarAr },
 ]
 
 const STORAGE_KEY = 'lang'
@@ -40,6 +43,13 @@ export const i18n = createI18n({
   locale: 'fr',
   fallbackLocale: 'fr',
   messages: { fr, en, ar },
+  pluralRules: {
+    // Five forms in ar.js: 0 | 1 | 2 | 3 to 10 | 11 and more.
+    ar: (count) => {
+      if (count <= 2) return count
+      return count <= 10 ? 3 : 4
+    },
+  },
 })
 
 /** Locale for Intl (prices, dates, sorting) matching the language shown. */

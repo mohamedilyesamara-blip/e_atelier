@@ -24,7 +24,7 @@
         </div> -->
         <q-card-actions align="center" class="product-two__actions">
           <!-- Dense on phones, where two cards share the row. -->
-          <q-btn class="col-12 text-black" unelevated no-wrap :dense="$q.screen.xs" color="secondary" icon="checkroom" :label="$t('common.discover')" />
+          <q-btn class="col-12 text-primary-1" unelevated no-wrap :dense="$q.screen.xs" color="secondary" icon="checkroom" :label="$t('common.see')" />
         </q-card-actions>
       </q-card-section>
     </q-card>

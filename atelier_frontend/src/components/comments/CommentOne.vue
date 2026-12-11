@@ -37,8 +37,8 @@
           icon-selected="star"
         />
       </div>
-      <blockquote class="q-my-lg q-mx-none testimonial__content" :class="$q.screen.lt.sm ? 'text-body1' : 'text-h6'">
-        {{ $t('testimonials.quote', { text: comment.content }) }}
+      <blockquote dir="auto" class="q-my-lg q-mx-none testimonial__content" :class="$q.screen.lt.sm ? 'text-body1' : 'text-h6'">
+        {{ $t('common.quote', { text: comment.content }) }}
       </blockquote>
       <div class="text-h5">{{ comment.author_name }}</div>
       <div v-if="comment.author_city" class="text-subtitle1 text-secondary">{{ comment.author_city }}</div>

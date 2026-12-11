@@ -3,7 +3,7 @@
     <div class="collection-container">
       <q-breadcrumbs class="q-mb-lg text-grey-7" active-color="primary">
         <q-breadcrumbs-el :label="$t('nav.home')" icon="home" to="/" />
-        <q-breadcrumbs-el :label="$t('nav.shop')" to="/shop" />
+        <q-breadcrumbs-el :label="$t('nav.collections')" to="/collections" />
         <q-breadcrumbs-el v-if="collection" :label="collection.title" />
       </q-breadcrumbs>
 
@@ -27,7 +27,7 @@
         <q-icon name="sentiment_dissatisfied" size="64px" color="grey-5" />
         <div class="text-h6 q-mt-md">{{ $t(error) }}</div>
         <div class="row q-gutter-sm q-mt-lg">
-          <q-btn flat color="primary" icon="arrow_back" :label="$t('common.backToShop')" to="/shop" />
+          <q-btn flat color="primary" class="rtl-flip" icon="arrow_back" :label="$t('common.backToShop')" to="/shop" />
           <q-btn
             v-if="canRetry"
             unelevated
