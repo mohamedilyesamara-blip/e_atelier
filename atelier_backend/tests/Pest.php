@@ -1,6 +1,8 @@
 <?php
 
+use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
 
 /*
@@ -16,6 +18,8 @@ use Tests\TestCase;
 
 pest()->extend(TestCase::class)
     ->use(RefreshDatabase::class)
+    // Saving or deleting a record with photos writes and deletes files: never on the real disk.
+    ->beforeEach(fn () => Storage::fake('public'))
     ->in('Feature');
 
 /*
@@ -44,7 +48,10 @@ expect()->extend('toBeOne', function () {
 |
 */
 
-function something()
+/**
+ * Signs in as a shop administrator, who may change the catalogue through the API.
+ */
+function asAdmin(): TestCase
 {
-    // ..
+    return test()->actingAs(User::factory()->admin()->create());
 }

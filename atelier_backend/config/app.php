@@ -54,6 +54,9 @@ return [
 
     'url' => env('APP_URL', 'http://localhost'),
 
+    // Public shop (Quasar app), used for "Voir dans la boutique" links in the dashboard.
+    'frontend_url' => env('FRONTEND_URL', 'http://localhost:9000'),
+
     /*
     |--------------------------------------------------------------------------
     | Application Timezone
@@ -65,7 +68,7 @@ return [
     |
     */
 
-    'timezone' => 'UTC',
+    'timezone' => 'Africa/Algiers',
 
     /*
     |--------------------------------------------------------------------------

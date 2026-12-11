@@ -27,6 +27,8 @@ it('returns product variants with size color and stock', function () {
 });
 
 it('creates a product and its variants', function () {
+    asAdmin();
+
     $this->postJson('/api/products', [
         'title' => 'Robe rouge',
         'description' => 'Robe de soirée',
@@ -45,6 +47,7 @@ it('creates a product and its variants', function () {
 });
 
 it('updates products and replaces variants only when provided', function () {
+    asAdmin();
     $product = Product::create([
         'title' => 'Robe',
         'price' => 50,
@@ -82,6 +85,8 @@ it('updates products and replaces variants only when provided', function () {
 });
 
 it('rejects duplicate size and color variants', function () {
+    asAdmin();
+
     $this->postJson('/api/products', [
         'title' => 'Pantalon',
         'price' => 30,
@@ -95,6 +100,7 @@ it('rejects duplicate size and color variants', function () {
 });
 
 it('shows and deletes a product', function () {
+    asAdmin();
     $product = Product::create([
         'title' => 'Liquette',
         'price' => 25,

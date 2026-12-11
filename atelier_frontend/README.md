@@ -1,5 +1,5 @@
 <<<<<<< HEAD
-# E-commerce-DivaMode-Prototype
+# E-commerce-AMounia-Prototype
 =======
 # Boutique (e-commerce-model)
 

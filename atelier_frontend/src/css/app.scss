@@ -54,3 +54,17 @@
   text-decoration: none;
   color: inherit;
 }
+
+// Text laid over a q-img. Kept outside its slot, which is emptied while the photo loads or
+// fails, so the title and price always show (same look as a q-img caption).
+.img-frame {
+  position: relative;
+  overflow: hidden;
+}
+
+.img-caption {
+  position: absolute;
+  padding: 16px;
+  color: #fff;
+  background: rgba(0, 0, 0, 0.47);
+}

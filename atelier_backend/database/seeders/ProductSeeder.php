@@ -2,10 +2,13 @@
 
 namespace Database\Seeders;
 
+use App\Models\Category;
 use App\Models\Product;
 use Faker\Factory;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 
 class ProductSeeder extends Seeder
 {
@@ -31,9 +34,22 @@ class ProductSeeder extends Seeder
             'Marron' => '#795548',
             'Gris' => '#757575',
         ];
-        $categories = ['Robe', 'Pantalon', 'Liquette', 'Jupe', 'Chemisier', 'Veste'];
+        // Title prefix => category name.
+        $categoryNames = [
+            'Robe' => 'Robes',
+            'Pantalon' => 'Pantalons',
+            'Liquette' => 'Liquettes',
+            'Jupe' => 'Jupes',
+            'Chemisier' => 'Chemisiers',
+            'Veste' => 'Vestes',
+        ];
 
-        DB::transaction(function () use ($faker, $sizes, $colors, $categories): void {
+        DB::transaction(function () use ($faker, $sizes, $colors, $categoryNames): void {
+            $categories = collect($categoryNames)->map(fn (string $name) => Category::firstOrCreate(
+                ['slug' => Str::slug($name)],
+                ['name' => $name, 'position' => array_search($name, array_values($categoryNames), true) + 1],
+            ));
+
             Product::query()
                 ->doesntHave('variants')
                 ->get()
@@ -42,19 +58,48 @@ class ProductSeeder extends Seeder
             $remaining = max(0, self::TARGET_PRODUCTS - Product::query()->count());
 
             for ($i = 0; $i < $remaining; $i++) {
+                $prefix = $faker->randomElement(array_keys($categoryNames));
+
                 $product = Product::create([
-                    'title' => $faker->randomElement($categories).' '.$faker->words(
+                    'category_id' => $categories[$prefix]->id,
+                    'title' => $prefix.' '.$faker->words(
                         $faker->numberBetween(1, 3),
                         true,
                     ),
                     'description' => $faker->paragraph(),
                     'price' => $faker->numberBetween(200, 1200) * 10,
-                    'images' => '/images/product'.$faker->numberBetween(1, 8).'.jpg',
+                    'images' => json_encode([
+                        self::demoImageUrl('product'.$faker->numberBetween(1, 8).'.jpg'),
+                    ], JSON_UNESCAPED_SLASHES),
                 ]);
 
                 $this->createVariants($product, $sizes, $colors);
             }
         });
+    }
+
+    /**
+     * Copies a bundled demo image to the public disk (once) and returns its public URL.
+     */
+    public static function demoImageUrl(string $filename): string
+    {
+        return '/storage/'.self::demoImagePath($filename, 'products/demo');
+    }
+
+    /**
+     * Copies a bundled demo image to the public disk (once) and returns its path on the disk.
+     */
+    public static function demoImagePath(string $filename, string $directory): string
+    {
+        $path = $directory.'/'.$filename;
+        $source = database_path('seeders/images/'.$filename);
+        $disk = Storage::disk('public');
+
+        if (! $disk->exists($path) && is_file($source)) {
+            $disk->put($path, file_get_contents($source));
+        }
+
+        return $path;
     }
 
     /**

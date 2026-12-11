@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Charte graphique Amounia</title>
+<style>
+  @font-face { font-family: Fleur; src: url(../polices/FleurDeLeah-Regular.ttf); }
+  @font-face { font-family: Italiana; src: url(../polices/Italiana-Regular.ttf); }
+  @font-face { font-family: Cantata; src: url(../polices/CantataOne-Regular.ttf); }
+  :root {
+    --mauve: #705B6E; --prune: #4D434C; --doux: #917B8E; --poudre: #E9E1E2; --creme: #FBF8F8; --blanc: #FFFFFF;
+  }
+  @page { size: A4 landscape; margin: 0; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: #d9d4d5; color: var(--prune); font: 11pt/1.55 Roboto, "Segoe UI", Arial, sans-serif; }
+  body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .page {
+    width: 297mm; height: 210mm; margin: 10mm auto; padding: 16mm 20mm 14mm; background: var(--blanc);
+    position: relative; overflow: hidden; page-break-after: always; break-after: page;
+    display: flex; flex-direction: column;
+  }
+  @media print { html, body { background: none; } .page { margin: 0; } }
+  .page:last-child { page-break-after: auto; break-after: auto; }
+
+  .kicker { font-family: Italiana; letter-spacing: .35em; text-transform: uppercase; font-size: 10pt; color: var(--doux); margin: 0 0 2mm; }
+  h1 { font-family: Fleur; font-weight: normal; font-size: 40pt; line-height: 1; color: var(--mauve); margin: 0 0 6mm; }
+  h3 { font-family: Italiana; font-weight: normal; letter-spacing: .2em; text-transform: uppercase; font-size: 11pt; margin: 0 0 2mm; color: var(--mauve); }
+  p { margin: 0 0 3mm; max-width: 150mm; }
+  .small { font-size: 9pt; color: var(--doux); }
+  .foot { position: absolute; left: 20mm; right: 20mm; bottom: 8mm; display: flex; justify-content: space-between;
+    font-family: Italiana; letter-spacing: .25em; font-size: 8pt; color: var(--doux); text-transform: uppercase; }
+  .content { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+  .row { display: flex; gap: 10mm; align-items: stretch; }
+  .row > * { flex: 1; }
+  figure { margin: 0; }
+  figcaption { margin-top: 2.5mm; font-size: 9pt; color: var(--doux); }
+  figcaption b { color: var(--prune); font-weight: 500; }
+  .tile { display: flex; align-items: center; justify-content: center; border-radius: 1mm; }
+  .tile img { display: block; max-width: 100%; max-height: 100%; }
+  .bordered { outline: 0.3mm solid var(--poudre); }
+
+  /* couverture */
+  .cover { background: var(--mauve); color: var(--blanc); align-items: center; justify-content: center; text-align: center; }
+  .cover img { width: 150mm; }
+  .cover .t { font-family: Italiana; letter-spacing: .45em; text-transform: uppercase; font-size: 15pt; color: var(--poudre); margin-top: 8mm; }
+  .cover .v { font-size: 9pt; color: var(--poudre); opacity: .8; margin-top: 3mm; letter-spacing: .1em; }
+  .cover .foot { color: var(--poudre); }
+
+  /* couleurs */
+  .swatches { display: flex; gap: 5mm; }
+  .sw { flex: 1; border-radius: 1mm; overflow: hidden; outline: 0.3mm solid var(--poudre); }
+  .sw .c { height: 62mm; display: flex; align-items: flex-end; padding: 4mm; font-family: Italiana; font-size: 14pt; letter-spacing: .08em; }
+  .sw dl { margin: 0; padding: 3mm 4mm 4mm; font-size: 8.5pt; display: grid; grid-template-columns: auto 1fr; gap: .6mm 3mm; }
+  .sw dt { color: var(--doux); } .sw dd { margin: 0; font-variant-numeric: tabular-nums; }
+  .ratio { display: flex; height: 6mm; margin-top: 7mm; border-radius: 1mm; overflow: hidden; }
+
+  /* typo */
+  .type { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10mm; }
+  .type .spec { border-top: 0.3mm solid var(--poudre); padding-top: 4mm; }
+  .type .big { font-size: 46pt; line-height: 1.1; color: var(--mauve); margin: 2mm 0 3mm; }
+  .type .abc { font-size: 12pt; line-height: 1.6; color: var(--prune); word-break: break-all; margin-bottom: 3mm; }
+
+  /* a eviter */
+  .donts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7mm 10mm; }
+  .dont .tile { height: 42mm; background: var(--creme); position: relative; overflow: hidden; }
+  .dont .tile img { width: 62mm; }
+  .dont .tile::after { content: "✕"; position: absolute; top: 2mm; right: 3mm; color: #b3261e; font-size: 13pt; }
+</style>
+</head>
+<body>
+
+<!-- 1. Couverture -->
+<section class="page cover">
+  <img src="../logo/svg/amounia-logo-horizontal-blanc-transparent.svg" alt="Logo Amounia">
+  <div class="t">Charte graphique</div>
+  <div class="v">Version 1.0 · Novembre 2026</div>
+  <div class="foot"><span>Amounia Brand</span><span>01</span></div>
+</section>
+
+<!-- 2. Le logo -->
+<section class="page">
+  <div class="kicker">01 · Identité</div>
+  <h1>Le logo</h1>
+  <p>Le logo réunit la signature « Amounia » en écriture calligraphiée, l'aiguille et son fil, symbole du savoir-faire de l'atelier, et la mention « BRAND ». Un cadre fin les rassemble. Le logo ne se modifie pas : on utilise toujours les fichiers fournis.</p>
+  <div class="content">
+    <div class="row">
+      <figure>
+        <div class="tile" style="height:90mm;background:var(--mauve)"><img src="../logo/svg/amounia-logo-horizontal-dark.svg" style="height:100%" alt=""></div>
+        <figcaption><b>Version principale (dark)</b> : fond mauve, écriture blanche. À privilégier partout où c'est possible.</figcaption>
+      </figure>
+      <figure>
+        <div class="tile bordered" style="height:90mm;background:var(--blanc)"><img src="../logo/svg/amounia-logo-horizontal-light.svg" style="height:100%" alt=""></div>
+        <figcaption><b>Version light</b> : couleurs inversées, pour les fonds clairs, les documents imprimés et les factures.</figcaption>
+      </figure>
+    </div>
+  </div>
+  <div class="foot"><span>Amounia · Charte graphique</span><span>02</span></div>
+</section>
+
+<!-- 3. Déclinaisons -->
+<section class="page">
+  <div class="kicker">01 · Identité</div>
+  <h1>Déclinaisons</h1>
+  <p>Les versions sans fond (PNG transparents) se posent directement sur une photo ou une couleur de la charte. Le format carré sert pour les avatars des réseaux sociaux, les étiquettes et les tampons.</p>
+  <div class="content">
+    <div class="row">
+      <figure>
+        <div class="tile" style="height:52mm;background:var(--poudre)"><img src="../logo/svg/amounia-logo-horizontal-mauve-transparent.svg" style="height:100%" alt=""></div>
+        <figcaption><b>Mauve transparent</b> sur rose poudré</figcaption>
+      </figure>
+      <figure>
+        <div class="tile" style="height:52mm;background:var(--prune)"><img src="../logo/svg/amounia-logo-horizontal-blanc-transparent.svg" style="height:100%" alt=""></div>
+        <figcaption><b>Blanc transparent</b> sur prune</figcaption>
+      </figure>
+      <figure>
+        <div class="tile" style="height:52mm;background:var(--doux)"><img src="../logo/svg/amounia-logo-horizontal-blanc-transparent.svg" style="height:100%" alt=""></div>
+        <figcaption><b>Blanc transparent</b> sur mauve doux</figcaption>
+      </figure>
+    </div>
+    <div class="row" style="margin-top:8mm">
+      <figure style="flex:0 0 52mm">
+        <div class="tile" style="height:52mm"><img src="../logo/svg/amounia-logo-carre-dark.svg" style="height:100%" alt=""></div>
+        <figcaption><b>Carré dark</b></figcaption>
+      </figure>
+      <figure style="flex:0 0 52mm">
+        <div class="tile bordered" style="height:52mm"><img src="../logo/svg/amounia-logo-carre-light.svg" style="height:100%" alt=""></div>
+        <figcaption><b>Carré light</b></figcaption>
+      </figure>
+      <div style="align-self:center">
+        <h3>Tailles fournies</h3>
+        <p class="small" style="color:var(--prune)">Horizontal : 3000, 1500, 750 et 375 px de large<br>Carré : 2048, 1024, 512, 256 et 128 px<br>Chaque version existe aussi en SVG vectoriel, utilisable à n'importe quelle taille (impression, enseigne, broderie).</p>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>Amounia · Charte graphique</span><span>03</span></div>
+</section>
+
+<!-- 4. Zone de protection -->
+<section class="page">
+  <div class="kicker">01 · Identité</div>
+  <h1>Zone de protection et taille minimale</h1>
+  <div class="content">
+    <div class="row" style="align-items:center">
+      <figure style="flex:1.3">
+        <svg viewBox="60 220 880 610" style="width:100%;display:block;background:var(--creme)">
+          <rect x="122" y="277" width="756" height="496" fill="none" stroke="#917B8E" stroke-width="1.5" stroke-dasharray="8 6"/>
+          <image href="../logo/svg/amounia-logo-horizontal-mauve-transparent.svg" x="135" y="300" width="730" height="450"/>
+          <g stroke="#b3261e" stroke-width="1.5" fill="#b3261e" font-family="Roboto, Segoe UI, sans-serif" font-style="italic" font-size="30">
+            <line x1="122" y1="525" x2="185" y2="525"/><text x="143" y="515" stroke="none">x</text>
+            <line x1="815" y1="525" x2="878" y2="525"/><text x="840" y="515" stroke="none">x</text>
+            <line x1="500" y1="277" x2="500" y2="340"/><text x="510" y="316" stroke="none">x</text>
+            <line x1="500" y1="710" x2="500" y2="773"/><text x="510" y="750" stroke="none">x</text>
+          </g>
+        </svg>
+        <figcaption>Le pointillé délimite la zone à laisser libre autour du cadre.</figcaption>
+      </figure>
+      <div>
+        <h3>Zone de protection</h3>
+        <p><b>x = 1/10 de la largeur du cadre.</b> Aucun texte, aucune image et aucun bord de page ne doit entrer dans cette zone.</p>
+        <h3 style="margin-top:7mm">Taille minimale</h3>
+        <p>Écran : <b>200 px</b> de large.<br>Impression : <b>40 mm</b> de large.</p>
+        <p class="small">En dessous, la mention « BRAND » et le fil de l'aiguille deviennent illisibles. Pour un favicon ou une très petite étiquette, utiliser l'aiguille seule.</p>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>Amounia · Charte graphique</span><span>04</span></div>
+</section>
+
+<!-- 5. Couleurs -->
+<section class="page">
+  <div class="kicker">02 · Univers</div>
+  <h1>Les couleurs</h1>
+  <p>Une palette douce et feutrée, construite autour du mauve. Le mauve et le blanc dominent, le prune sert aux textes, le mauve doux et le rose poudré aux détails.</p>
+  <div class="content">
+    <div class="swatches">
+      <div class="sw"><div class="c" style="background:#705B6E;color:#fff">Mauve</div>
+        <dl><dt>HEX</dt><dd>#705B6E</dd><dt>RVB</dt><dd>112 · 91 · 110</dd><dt>CMJN</dt><dd>0 · 19 · 2 · 56</dd><dt>Rôle</dt><dd>Couleur principale</dd></dl></div>
+      <div class="sw"><div class="c" style="background:#4D434C;color:#fff">Prune</div>
+        <dl><dt>HEX</dt><dd>#4D434C</dd><dt>RVB</dt><dd>77 · 67 · 76</dd><dt>CMJN</dt><dd>0 · 13 · 1 · 70</dd><dt>Rôle</dt><dd>Textes, fonds sombres</dd></dl></div>
+      <div class="sw"><div class="c" style="background:#917B8E;color:#fff">Mauve doux</div>
+        <dl><dt>HEX</dt><dd>#917B8E</dd><dt>RVB</dt><dd>145 · 123 · 142</dd><dt>CMJN</dt><dd>0 · 15 · 2 · 43</dd><dt>Rôle</dt><dd>Détails, filets</dd></dl></div>
+      <div class="sw"><div class="c" style="background:#E9E1E2;color:#4D434C">Rose poudré</div>
+        <dl><dt>HEX</dt><dd>#E9E1E2</dd><dt>RVB</dt><dd>233 · 225 · 226</dd><dt>CMJN</dt><dd>0 · 3 · 3 · 9</dd><dt>Rôle</dt><dd>Fonds clairs, aiguille</dd></dl></div>
+      <div class="sw"><div class="c" style="background:#FFFFFF;color:#4D434C">Blanc</div>
+        <dl><dt>HEX</dt><dd>#FFFFFF</dd><dt>RVB</dt><dd>255 · 255 · 255</dd><dt>CMJN</dt><dd>0 · 0 · 0 · 0</dd><dt>Rôle</dt><dd>Fond, signature</dd></dl></div>
+    </div>
+    <div class="ratio">
+      <div style="flex:40;background:#705B6E"></div><div style="flex:30;background:#FFFFFF;box-shadow:inset 0 0 0 .3mm #D6CBCD"></div>
+      <div style="flex:15;background:#4D434C"></div><div style="flex:10;background:#E9E1E2"></div><div style="flex:5;background:#917B8E"></div>
+    </div>
+    <p class="small" style="margin-top:2mm;max-width:none">Répartition conseillée : mauve 40 %, blanc 30 %, prune 15 %, rose poudré 10 %, mauve doux 5 %. Les valeurs CMJN sont indicatives et doivent être validées par l'imprimeur avec une épreuve couleur.</p>
+  </div>
+  <div class="foot"><span>Amounia · Charte graphique</span><span>05</span></div>
+</section>
+
+<!-- 6. Typographies -->
+<section class="page">
+  <div class="kicker">02 · Univers</div>
+  <h1>Les typographies</h1>
+  <div class="content">
+    <div class="type">
+      <div class="spec">
+        <h3>Fleur De Leah</h3>
+        <div class="big" style="font-family:Fleur">Amounia</div>
+        <div class="abc" style="font-family:Fleur;font-size:17pt">Aa Bb Cc Dd Ee Ff Gg Hh Ii Jj Kk Ll Mm</div>
+        <p class="small"><b style="color:var(--prune)">Signature et titres décoratifs.</b> Réservée aux mots courts : noms de collections, titres de pages, invitations. Jamais pour un paragraphe.</p>
+      </div>
+      <div class="spec">
+        <h3>Italiana</h3>
+        <div class="big" style="font-family:Italiana;letter-spacing:.15em;font-size:34pt;margin-top:5mm;margin-bottom:6mm">BRAND</div>
+        <div class="abc" style="font-family:Italiana">ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz 0123456789</div>
+        <p class="small"><b style="color:var(--prune)">Baseline, sous-titres, menus.</b> À utiliser de préférence en capitales espacées (environ 0,3 em).</p>
+      </div>
+      <div class="spec">
+        <h3>Cantata One · Roboto</h3>
+        <div class="big" style="font-family:Cantata;font-size:26pt;margin-top:6mm;margin-bottom:5mm">Sur mesure</div>
+        <div class="abc" style="font-family:Roboto,'Segoe UI',sans-serif;font-size:10.5pt;word-break:normal">Roboto sert au texte courant du site : descriptions de produits, formulaires, informations pratiques. Elle reste lisible à toutes les tailles.</div>
+        <p class="small"><b style="color:var(--prune)">Cantata One</b> pour les accroches et les prix, <b style="color:var(--prune)">Roboto</b> pour le texte courant.</p>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>Amounia · Charte graphique</span><span>06</span></div>
+</section>
+
+<!-- 7. L'aiguille -->
+<section class="page">
+  <div class="kicker">03 · Élément graphique</div>
+  <h1>L'aiguille</h1>
+  <p>Issue du logo, l'aiguille et son fil s'utilisent seuls comme signature discrète de la marque : séparateur entre deux sections, puce de liste, motif sur l'emballage, petite icône.</p>
+  <div class="content">
+    <div class="row">
+      <figure>
+        <div class="tile bordered" style="height:34mm;padding:6mm"><img src="../aiguille/svg/amounia-aiguille-avec-fil-mauve.svg" style="width:100%" alt=""></div>
+        <figcaption><b>Avec fil</b> : mauve</figcaption>
+      </figure>
+      <figure>
+        <div class="tile" style="height:34mm;padding:6mm;background:var(--mauve)"><img src="../aiguille/svg/amounia-aiguille-avec-fil-poudre.svg" style="width:100%" alt=""></div>
+        <figcaption><b>Avec fil</b> : rose poudré sur mauve</figcaption>
+      </figure>
+    </div>
+    <div class="row" style="margin-top:6mm">
+      <figure>
+        <div class="tile bordered" style="height:22mm;padding:6mm"><img src="../aiguille/svg/amounia-aiguille-sans-fil-prune.svg" style="width:100%" alt=""></div>
+        <figcaption><b>Sans fil</b> : prune</figcaption>
+      </figure>
+      <figure>
+        <div class="tile" style="height:22mm;padding:6mm;background:var(--prune)"><img src="../aiguille/svg/amounia-aiguille-sans-fil-blanc.svg" style="width:100%" alt=""></div>
+        <figcaption><b>Sans fil</b> : blanc sur prune</figcaption>
+      </figure>
+    </div>
+    <div class="row" style="margin-top:8mm;align-items:center">
+      <div style="text-align:center">
+        <div style="font-family:Italiana;letter-spacing:.3em;color:var(--mauve)">NOUVELLE COLLECTION</div>
+        <img src="../aiguille/svg/amounia-aiguille-avec-fil-mauve.svg" style="width:42mm;margin:2mm auto;display:block" alt="">
+        <div class="small">Exemple : séparateur sous un titre</div>
+      </div>
+      <p class="small" style="color:var(--prune)">Couleurs disponibles : mauve, prune, blanc et rose poudré, sur fond transparent. Tailles fournies : 2400, 1200, 600 et 300 px de large, plus le SVG vectoriel.<br>L'aiguille reste horizontale, la pointe vers la droite.</p>
+    </div>
+  </div>
+  <div class="foot"><span>Amounia · Charte graphique</span><span>07</span></div>
+</section>
+
+<!-- 8. À éviter -->
+<section class="page">
+  <div class="kicker">04 · Bon usage</div>
+  <h1>À éviter</h1>
+  <div class="content">
+    <div class="donts">
+      <figure class="dont"><div class="tile"><img src="../logo/svg/amounia-logo-horizontal-light.svg" style="transform:scaleX(1.45) scaleY(.85)" alt=""></div>
+        <figcaption><b>Déformer</b> le logo ou changer ses proportions</figcaption></figure>
+      <figure class="dont"><div class="tile"><img src="../logo/svg/amounia-logo-horizontal-light.svg" style="filter:hue-rotate(140deg) saturate(4)" alt=""></div>
+        <figcaption><b>Changer les couleurs</b> en dehors de la palette</figcaption></figure>
+      <figure class="dont"><div class="tile"><img src="../logo/svg/amounia-logo-horizontal-light.svg" style="transform:rotate(-14deg)" alt=""></div>
+        <figcaption><b>Faire pivoter</b> le logo</figcaption></figure>
+      <figure class="dont"><div class="tile" style="background:repeating-linear-gradient(45deg,#c9a0b8 0 6mm,#7b9fc4 6mm 12mm)"><img src="../logo/svg/amounia-logo-horizontal-mauve-transparent.svg" alt=""></div>
+        <figcaption><b>Poser le logo</b> sur un fond chargé ou peu contrasté</figcaption></figure>
+      <figure class="dont"><div class="tile"><img src="../logo/svg/amounia-logo-horizontal-light.svg" style="filter:drop-shadow(2mm 2mm 1.5mm rgba(0,0,0,.55))" alt=""></div>
+        <figcaption><b>Ajouter des effets</b> : ombre, contour, dégradé</figcaption></figure>
+      <figure class="dont"><div class="tile" style="flex-direction:column;gap:1mm"><span style="font-family:'Brush Script MT',cursive;font-size:30pt;color:var(--mauve)">Amounia</span><span style="font-family:Arial;font-weight:bold;letter-spacing:.2em;color:var(--mauve);font-size:9pt">BRAND</span></div>
+        <figcaption><b>Recomposer le logo</b> avec une autre police</figcaption></figure>
+    </div>
+  </div>
+  <div class="foot"><span>Amounia · Charte graphique</span><span>08</span></div>
+</section>
+
+<!-- 9. Contenu du kit -->
+<section class="page">
+  <div class="kicker">05 · Fichiers</div>
+  <h1>Contenu du kit</h1>
+  <div class="content">
+    <div class="row">
+      <div>
+        <h3>logo/svg</h3>
+        <p class="small" style="color:var(--prune)">Fichiers vectoriels, textes vectorisés : ils s'ouvrent dans Illustrator, Inkscape, Figma ou Canva sans installer de police. À fournir aux imprimeurs, brodeurs et graveurs.</p>
+        <h3 style="margin-top:6mm">logo/png</h3>
+        <p class="small" style="color:var(--prune)"><b>dark</b> · <b>light</b> · <b>mauve-transparent</b> · <b>blanc-transparent</b><br>Chacune existe au format horizontal (3000 à 375 px) et carré (2048 à 128 px), pour le web, les réseaux sociaux et les documents bureautiques.</p>
+      </div>
+      <div>
+        <h3>aiguille/svg et aiguille/png</h3>
+        <p class="small" style="color:var(--prune)">L'aiguille avec ou sans fil, en mauve, prune, blanc et rose poudré, sur fond transparent, de 2400 à 300 px.</p>
+        <h3 style="margin-top:6mm">polices</h3>
+        <p class="small" style="color:var(--prune)">Fleur De Leah, Italiana et Cantata One (licence SIL Open Font, usage commercial libre). Roboto est disponible sur Google Fonts.</p>
+        <h3 style="margin-top:6mm">charte</h3>
+        <p class="small" style="color:var(--prune)">Ce document, en HTML et en PDF.</p>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>Amounia · Charte graphique</span><span>09</span></div>
+</section>
+
+</body>
+</html>

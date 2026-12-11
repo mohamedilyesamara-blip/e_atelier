@@ -12,6 +12,7 @@ export default defineConfig((/* ctx */) => {
     // --> boot files are part of "main.js"
     // https://v2.quasar.dev/quasar-cli-vite/boot-files
     boot: [
+      'i18n',
       'axios',
     ],
 
@@ -90,6 +91,11 @@ export default defineConfig((/* ctx */) => {
         target: process.env.API_PROXY_TARGET || 'http://127.0.0.1:3030',
           changeOrigin: true,
         },
+        // Product photos uploaded from the dashboard are served by Laravel.
+        '/storage': {
+          target: process.env.API_PROXY_TARGET || 'http://127.0.0.1:3030',
+          changeOrigin: true,
+        },
       },
     },
 
@@ -108,7 +114,7 @@ export default defineConfig((/* ctx */) => {
       // directives: [],
 
       // Quasar plugins
-      plugins: []
+      plugins: ['Notify']
     },
 
     // animations: 'all', // --- includes all animations

@@ -1,4 +1,34 @@
 services:
+  mysql:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: ${DB_DATABASE:-atelier}
+      MYSQL_USER: ${DB_USERNAME:-atelier}
+      MYSQL_PASSWORD: ${DB_PASSWORD:-atelier}
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:-root}
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-p${DB_ROOT_PASSWORD:-root}"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  phpmyadmin:
+    image: phpmyadmin:5.2
+    environment:
+      PMA_HOST: mysql
+      PMA_USER: ${DB_USERNAME:-atelier}
+      PMA_PASSWORD: ${DB_PASSWORD:-atelier}
+      UPLOAD_LIMIT: 64M
+    ports:
+      - "127.0.0.1:8080:80"
+    depends_on:
+      mysql:
+        condition: service_healthy
+
   backend:
     build:
       context: ./atelier_backend
@@ -8,6 +38,9 @@ services:
     volumes:
       - ./atelier_backend:/var/www/html
       - backend_vendor:/var/www/html/vendor
+    depends_on:
+      mysql:
+        condition: service_healthy
 
   frontend:
     build:
@@ -24,5 +57,6 @@ services:
       - backend
 
 volumes:
+  mysql_data:
   backend_vendor:
   frontend_node_modules:
